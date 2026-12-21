@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Alarm Clock</title>
+
+    <link rel="stylesheet" href="Clock_style.css">
+</head>
+
+<body>
+
+    <main class="clock-app">
+
+        <!-- Small top label -->
+        <header class="clock-header">
+
+            <div class="app-name">
+                DIGITAL TIME
+            </div>
+
+            <div id="alarmIndicator"
+                 class="alarm-indicator">
+
+                <span class="indicator-dot"></span>
+
+                <span id="alarmIndicatorText">
+                    No alarm
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- Main clock display -->
+        <section class="display-card">
+
+            <div class="display-top">
+
+                <span id="dayName">
+                    FRIDAY
+                </span>
+
+                <span class="display-line"></span>
+
+                <span id="date">
+                    18 SEP 2026
+                </span>
+
+            </div>
+
+
+            <div class="time-row">
+
+                <div id="time"
+                     class="time">
+                    12:00:00
+                </div>
+
+                <div id="period"
+                     class="period">
+                    AM
+                </div>
+
+            </div>
+
+
+            <div class="display-bottom">
+
+                <span class="timezone">
+                    LOCAL TIME
+                </span>
+
+                <span class="live-dot"></span>
+
+                <span class="live-text">
+                    LIVE
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Alarm section -->
+        <section class="alarm-section">
+
+            <div class="alarm-heading">
+
+                <div>
+                    <span class="alarm-symbol">◷</span>
+
+                    <span>
+                        ALARM
+                    </span>
+                </div>
+
+                <span id="alarmStatus"
+                      class="alarm-status">
+                    OFF
+                </span>
+
+            </div>
+
+
+            <div class="alarm-controls">
+
+                <input type="time"
+                       id="alarmTime"
+                       aria-label="Choose alarm time">
+
+
+                <button id="setAlarm"
+                        class="primary-button"
+                        type="button">
+
+                    SET ALARM
+
+                </button>
+
+
+                <button id="clearAlarm"
+                        class="secondary-button"
+                        type="button">
+
+                    CLEAR
+
+                </button>
+
+            </div>
+
+
+            <p id="alarmMessage"
+               class="alarm-message">
+            </p>
+
+        </section>
+
+
+        <!-- Stop alarm -->
+        <button id="stopAlarm"
+                class="stop-button"
+                type="button">
+
+            STOP ALARM
+
+        </button>
+
+    </main>
+
+
+    <!-- Alarm audio -->
+    <audio id="alarmSound"
+           src="alarm_sound.mp3"
+           preload="auto"
+           loop>
+    </audio>
+
+
+    <script src="Clock_script.js"></script>
+
+</body>
+
+</html>

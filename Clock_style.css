@@ -1,0 +1,630 @@
+﻿/* =========================================================
+   DIGITAL ALARM CLOCK
+   Modern Minimal / Soft Neon
+   ========================================================= */
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   COLOURS
+   ========================================================= */
+
+:root {
+    --background: #080b14;
+    --surface: #101625;
+    --surface-light: #151d30;
+    --border: #27324a;
+    --display: #0b101c;
+    --display-border: #222d44;
+    /* Main soothing LED colour */
+    --led: #b9c7ff;
+    --led-bright: #e1e6ff;
+    --led-soft: #8799dd;
+    --accent: #91a7ff;
+    --accent-hover: #a7b8ff;
+    --success: #8bd8c0;
+    --danger: #ff8298;
+    --text: #e8ebf5;
+    --muted: #707b96;
+}
+
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+html,
+body {
+    min-height: 100%;
+}
+
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background: radial-gradient( circle at 50% 35%, #121a2c 0%, #080b14 48%, #05070c 100% );
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================================================
+   MAIN APPLICATION
+   ========================================================= */
+
+.clock-app {
+    width: min(900px, 94vw);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.clock-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px 14px;
+}
+
+
+.app-name {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--muted);
+}
+
+
+.alarm-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+.indicator-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #465067;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+/* Alarm active indicator */
+
+.alarm-active .indicator-dot {
+    background: var(--success);
+    box-shadow: 0 0 9px rgba(139, 216, 192, 0.8);
+}
+
+
+.alarm-active .alarm-indicator {
+    color: var(--success);
+}
+
+
+/* =========================================================
+   DISPLAY CARD
+   ========================================================= */
+
+.display-card {
+    position: relative;
+    min-height: 390px;
+    padding: 38px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border: 1px solid var(--display-border);
+    border-radius: 28px;
+    background: linear-gradient( 145deg, #111827, #090d17 );
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+
+    /* Subtle display glow */
+
+    .display-card::before {
+        content: "";
+        position: absolute;
+        width: 450px;
+        height: 220px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background: radial-gradient( ellipse, rgba(145, 167, 255, 0.07), transparent 70% );
+        pointer-events: none;
+    }
+
+
+/* =========================================================
+   DISPLAY TOP
+   ========================================================= */
+
+.display-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--led-soft);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+.display-line {
+    width: 45px;
+    height: 1px;
+    background: var(--border);
+}
+
+
+/* =========================================================
+   TIME
+   ========================================================= */
+
+.time-row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+
+.time {
+    color: var(--led);
+    /*
+       Monospaced numbers give the display a digital
+       instrument appearance without relying on an
+       external font.
+    */
+
+    font-family: "Courier New", "Lucida Console", monospace;
+    font-size: clamp(72px, 13vw, 145px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: clamp(1px, 0.3vw, 5px);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 5px rgba(185, 199, 255, 0.6), 0 0 18px rgba(145, 167, 255, 0.22);
+}
+
+
+/* =========================================================
+   AM / PM
+   ========================================================= */
+
+.period {
+    margin-left: 17px;
+    margin-top: 35px;
+    color: var(--led-soft);
+    font-family: "Courier New", monospace;
+    font-size: clamp(20px, 3vw, 35px);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   BLINKING COLON
+   ========================================================= */
+
+.colon {
+    display: inline-block;
+    animation: blinkColon 1s steps(1) infinite;
+}
+
+
+@keyframes blinkColon {
+
+    0%, 45% {
+        opacity: 1;
+    }
+
+    46%, 100% {
+        opacity: 0.25;
+    }
+}
+
+
+/* =========================================================
+   DISPLAY BOTTOM
+   ========================================================= */
+
+.display-bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+.live-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 6px rgba(139, 216, 192, 0.7);
+}
+
+
+/* =========================================================
+   ALARM SECTION
+   ========================================================= */
+
+.alarm-section {
+    margin-top: 18px;
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(16, 22, 37, 0.85);
+}
+
+
+/* =========================================================
+   ALARM HEADING
+   ========================================================= */
+
+.alarm-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+.alarm-symbol {
+    margin-right: 8px;
+    color: var(--led-soft);
+    font-size: 17px;
+}
+
+
+.alarm-status {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   ALARM CONTROLS
+   ========================================================= */
+
+.alarm-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* =========================================================
+   TIME INPUT
+   ========================================================= */
+
+#alarmTime {
+    height: 44px;
+    min-width: 145px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: #080c15;
+    color: var(--led);
+    font-family: "Courier New", monospace;
+    font-size: 17px;
+    font-weight: 700;
+    color-scheme: dark;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+    #alarmTime:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(145, 167, 255, 0.08);
+    }
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.primary-button,
+.secondary-button {
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.15s ease;
+}
+
+
+.primary-button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #080c17;
+}
+
+
+    .primary-button:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+    }
+
+
+.secondary-button {
+    border: 1px solid var(--border);
+    background: #151b2a;
+    color: var(--muted);
+}
+
+
+    .secondary-button:hover {
+        background: #1b2335;
+        color: var(--text);
+    }
+
+
+    .primary-button:active,
+    .secondary-button:active {
+        transform: translateY(1px);
+    }
+
+
+/* =========================================================
+   ALARM MESSAGE
+   ========================================================= */
+
+.alarm-message {
+    min-height: 17px;
+    margin-top: 11px;
+    color: var(--success);
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 0.7px;
+}
+
+
+/* =========================================================
+   STOP BUTTON
+   ========================================================= */
+
+.stop-button {
+    display: none;
+    align-self: center;
+    margin-top: 18px;
+    padding: 12px 25px;
+    border: 1px solid var(--danger);
+    border-radius: 10px;
+    background: rgba(255, 130, 152, 0.08);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+
+    .stop-button:hover {
+        background: rgba(255, 130, 152, 0.15);
+    }
+
+
+    .stop-button.visible {
+        display: block;
+    }
+
+
+/* =========================================================
+   RINGING STATE
+   ========================================================= */
+
+body.ringing .display-card {
+    border-color: rgba(255, 130, 152, 0.5);
+    animation: alarmGlow 0.7s ease-in-out infinite alternate;
+}
+
+
+body.ringing .time {
+    color: #e8dfff;
+    text-shadow: 0 0 7px rgba(232, 223, 255, 0.8), 0 0 25px rgba(255, 130, 152, 0.3);
+}
+
+
+body.ringing .alarm-status {
+    color: var(--danger);
+}
+
+
+@keyframes alarmGlow {
+
+    from {
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4), 0 0 10px rgba(255, 130, 152, 0.05);
+    }
+
+    to {
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4), 0 0 35px rgba(255, 130, 152, 0.15);
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 20px 12px;
+        overflow-y: auto;
+    }
+
+
+    .display-card {
+        min-height: 310px;
+        padding: 28px 22px;
+        border-radius: 22px;
+    }
+
+
+    .display-top {
+        font-size: 9px;
+        gap: 9px;
+        letter-spacing: 1.5px;
+    }
+
+
+    .display-line {
+        width: 25px;
+    }
+
+
+    .time {
+        font-size: clamp(48px, 13vw, 90px);
+        letter-spacing: 1px;
+    }
+
+
+    .period {
+        margin-left: 9px;
+        margin-top: 25px;
+        font-size: clamp(17px, 4vw, 28px);
+    }
+
+
+    .display-bottom {
+        font-size: 8px;
+    }
+
+
+    .alarm-controls {
+        flex-wrap: wrap;
+    }
+
+
+    #alarmTime {
+        flex: 1;
+        min-width: 130px;
+    }
+
+
+    .primary-button,
+    .secondary-button {
+        flex: 1;
+        padding: 0 12px;
+    }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 430px) {
+
+    .clock-header {
+        padding: 0 3px 10px;
+    }
+
+
+    .app-name {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+
+    .alarm-indicator {
+        font-size: 9px;
+    }
+
+
+    .display-card {
+        min-height: 260px;
+        padding: 22px 15px;
+    }
+
+
+    .display-top {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+
+    .time {
+        font-size: 13vw;
+        letter-spacing: 0;
+    }
+
+
+    .period {
+        margin-left: 6px;
+        margin-top: 18px;
+        font-size: 5vw;
+    }
+
+
+    .date {
+        font-size: 8px;
+    }
+
+
+    .alarm-section {
+        padding: 18px 15px;
+    }
+
+
+    .alarm-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+
+    #alarmTime {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+
+    .primary-button,
+    .secondary-button {
+        width: 100%;
+    }
+}
